@@ -6,7 +6,7 @@
     <title>Skaramangas + POOL | Επενδυτική Πρόταση</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Montserrat -->
+    <!-- Google Fonts: Space Grotesk & Montserrat -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -22,8 +22,9 @@
                             100: '#e0f2fe',
                             400: '#38bdf8',
                             600: '#0284c7',
-                            900: '#0c4a6e',
-                            950: '#031c30',
+                            800: '#0b2847',
+                            900: '#071b33',
+                            950: '#051324',
                         },
                         neon: '#00f2fe',
                     }
@@ -35,40 +36,56 @@
         html {
             scroll-behavior: smooth;
         }
+        body {
+            background-color: #071b33;
+            background-image: 
+                linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
         .hero-bg {
-            background: radial-gradient(circle at center, rgba(3, 28, 48, 0.8) 0%, rgba(3, 10, 20, 1) 100%);
+            background: radial-gradient(circle at 50% 35%, rgba(14, 65, 115, 0.75) 0%, rgba(7, 27, 51, 0.98) 75%);
         }
         .glow-effect {
-            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.28);
         }
         .text-glow {
-            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+            text-shadow: 0 0 18px rgba(0, 242, 254, 0.55);
         }
         .card-blur {
-            background: rgba(3, 28, 48, 0.4);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(11, 40, 71, 0.55);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            box-shadow: 0 8px 32px rgba(2, 12, 27, 0.35);
+        }
+        .card-blur:hover {
+            border-color: rgba(0, 242, 254, 0.45);
+            box-shadow: 0 0 28px rgba(0, 242, 254, 0.15);
         }
     </style>
 </head>
-<body class="bg-[#030a14] text-gray-100 antialiased font-sans">
+<body class="text-gray-100 antialiased font-sans">
 
     <!-- Header / Navbar -->
-    <header class="fixed top-0 w-full z-50 card-blur border-b border-white/5">
+    <header class="fixed top-0 w-full z-50 bg-[#071b33]/80 backdrop-blur-xl border-b border-cyan-400/15">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
             <a href="#" class="flex items-center space-x-2">
-                <span class="font-heading font-extrabold text-2xl tracking-wider text-white">SKARAMANGAS<span class="text-neon font-sans font-bold"> + POOL</span></span>
+                <span class="font-heading font-extrabold text-xl md:text-2xl tracking-wider text-white">SKARAMANGAS<span class="text-neon font-sans font-bold text-glow"> + POOL</span></span>
             </a>
-            <nav class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
-                <a href="#vision" class="hover:text-neon transition-colors">ΟΡΑΜΑ</a>
-                <a href="#technical" class="hover:text-neon transition-colors">ΤΕΧΝΙΚΗ ΑΝΑΠΤΥΞΗ</a>
-                <a href="#synergies" class="hover:text-neon transition-colors">ΣΥΝΕΡΓΕΙΕΣ</a>
-                <a href="#investment" class="hover:text-neon transition-colors">ΕΠΕΝΔΥΤΙΚΟ ΣΧΕΔΙΟ</a>
-                <a href="#standards" class="hover:text-neon transition-colors">ΔΙΕΘΝΗ ΠΡΟΤΥΠΑ</a>
+            <nav class="hidden lg:flex space-x-7 text-xs uppercase tracking-widest font-medium">
+                <a href="#vision" class="hover:text-neon transition-colors" data-el="ΟΡΑΜΑ" data-en="VISION">ΟΡΑΜΑ</a>
+                <a href="#technical" class="hover:text-neon transition-colors" data-el="ΤΕΧΝΙΚΗ ΑΝΑΠΤΥΞΗ" data-en="TECHNOLOGY">ΤΕΧΝΙΚΗ ΑΝΑΠΤΥΞΗ</a>
+                <a href="#synergies" class="hover:text-neon transition-colors" data-el="ΣΥΝΕΡΓΕΙΕΣ" data-en="SYNERGIES">ΣΥΝΕΡΓΕΙΕΣ</a>
+                <a href="#investment" class="hover:text-neon transition-colors" data-el="ΕΠΕΝΔΥΤΙΚΟ ΣΧΕΔΙΟ" data-en="INVESTMENT">ΕΠΕΝΔΥΤΙΚΟ ΣΧΕΔΙΟ</a>
+                <a href="#standards" class="hover:text-neon transition-colors" data-el="ΔΙΕΘΝΗ ΠΡΟΤΥΠΑ" data-en="BENCHMARKS">ΔΙΕΘΝΗ ΠΡΟΤΥΠΑ</a>
             </nav>
-            <div>
-                <a href="#investment" class="bg-gradient-to-r from-ocean-600 to-neon hover:from-ocean-400 hover:to-white text-black font-bold uppercase text-xs tracking-widest px-5 py-2.5 rounded transition-all duration-300 transform hover:-translate-y-0.5 glow-effect">
-                    INVEST NOW
+            <div class="flex items-center space-x-3">
+                <!-- Language Switcher -->
+                <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-2 rounded border border-cyan-400/30 bg-ocean-800/70 hover:border-neon text-xs font-bold tracking-widest text-cyan-300 hover:text-white transition-all">
+                    EN
+                </button>
+                <a href="#investment" class="bg-gradient-to-r from-cyan-400 to-neon hover:from-white hover:to-cyan-200 text-slate-950 font-bold uppercase text-xs tracking-widest px-5 py-2.5 rounded transition-all duration-300 transform hover:-translate-y-0.5 glow-effect" data-el="ΕΠΕΝΔΥΣΤΕ" data-en="INVEST NOW">
+                    ΕΠΕΝΔΥΣΤΕ
                 </a>
             </div>
         </div>
@@ -76,26 +93,26 @@
 
     <!-- Hero Section -->
     <section class="relative min-h-screen flex items-center justify-center pt-20 hero-bg overflow-hidden">
-        <!-- Floating shapes as abstract water representation -->
-        <div class="absolute w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[120px] -top-20 -left-20"></div>
-        <div class="absolute w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px] -bottom-20 -right-20"></div>
+        <!-- Futuristic Glowing Orbs -->
+        <div class="absolute w-[650px] h-[650px] bg-cyan-400/15 rounded-full blur-[130px] -top-24 -left-24"></div>
+        <div class="absolute w-[550px] h-[550px] bg-sky-500/15 rounded-full blur-[110px] -bottom-24 -right-24"></div>
 
         <div class="max-w-5xl mx-auto px-6 text-center z-10 relative">
-            <span class="inline-block px-4 py-1.5 rounded-full bg-cyan-950/60 border border-neon/30 text-neon text-xs tracking-widest uppercase font-semibold mb-6 animate-pulse">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-cyan-900/50 border border-neon/40 text-neon text-xs tracking-widest uppercase font-semibold mb-6 animate-pulse">
                 Global Floating Water Hub
             </span>
-            <h1 class="font-heading text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-                Το Μεγαλύτερο Πλωτό Κέντρο <br class="hidden md:inline">
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-neon text-glow">Υδάτινων Σπορ & Αναψυχής</span>
+            <h1 class="font-heading text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                <span data-el="Το Μεγαλύτερο Πλωτό Κέντρο" data-en="The World's Largest Floating">Το Μεγαλύτερο Πλωτό Κέντρο</span> <br class="hidden md:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-300 to-neon text-glow" data-el="Υδάτινων Σπορ & Αναψυχής" data-en="Water Sports & Leisure Hub">Υδάτινων Σπορ & Αναψυχής</span>
             </h1>
-            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-10 leading-relaxed font-light">
+            <p class="text-lg md:text-xl text-sky-100/80 max-w-3xl mx-auto mb-10 leading-relaxed font-light" data-el="Μετατρέποντας μια ανενεργή παράκτια ζώνη στον Σκαραμαγκά σε έναν παγκόσμιο πόλο έλξης για τον αθλητισμό, την αναψυχή και την περιβαλλοντική καινοτομία." data-en="Transforming an inactive coastal zone in Skaramangas into a global destination for sports, leisure, and environmental innovation.">
                 Μετατρέποντας μια ανενεργή παράκτια ζώνη στον Σκαραμαγκά σε έναν παγκόσμιο πόλο έλξης για τον αθλητισμό, την αναψυχή και την περιβαλλοντική καινοτομία.
             </p>
             <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                <a href="#vision" class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-neon hover:text-black text-black font-bold text-sm tracking-widest uppercase rounded transition-all duration-300 shadow-lg">
+                <a href="#vision" class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-neon hover:text-slate-950 text-slate-950 font-bold text-sm tracking-widest uppercase rounded transition-all duration-300 shadow-lg" data-el="ΑΝΑΚΑΛΥΨΤΕ ΤΟ ΕΡΓΟ" data-en="EXPLORE THE PROJECT">
                     ΑΝΑΚΑΛΥΨΤΕ ΤΟ ΕΡΓΟ
                 </a>
-                <a href="#investment" class="w-full sm:w-auto px-8 py-4 border border-white/20 hover:border-neon hover:text-neon text-white font-bold text-sm tracking-widest uppercase rounded transition-all duration-300 card-blur">
+                <a href="#investment" class="w-full sm:w-auto px-8 py-4 border border-cyan-400/30 hover:border-neon hover:text-neon text-white font-bold text-sm tracking-widest uppercase rounded transition-all duration-300 card-blur" data-el="ΕΠΕΝΔΥΤΙΚΟ ΠΛΑΝΟ" data-en="INVESTMENT PLAN">
                     ΕΠΕΝΔΥΤΙΚΟ ΠΛΑΝΟ
                 </a>
             </div>
@@ -103,8 +120,8 @@
         
         <!-- Bottom Wave decor -->
         <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] transform rotate-180">
-            <svg class="relative block w-full h-[60px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="#030a14"></path>
+            <svg class="relative block w-full h-[60px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="#071b33"></path>
             </svg>
         </div>
     </section>
@@ -114,43 +131,43 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-5">
-                    <span class="text-neon text-xs tracking-widest uppercase font-bold">01 // ΤΟ ΟΡΑΜΑ ΜΑΣ</span>
+                    <span class="text-neon text-xs tracking-widest uppercase font-bold" data-el="01 // ΤΟ ΟΡΑΜΑ ΜΑΣ" data-en="01 // OUR VISION">01 // ΤΟ ΟΡΑΜΑ ΜΑΣ</span>
                     <h2 class="font-heading text-4xl font-extrabold text-white mt-2 mb-6 tracking-tight">
                         Skaramangas + POOL
                     </h2>
-                    <p class="text-gray-300 mb-6 leading-relaxed">
+                    <p class="text-sky-100/85 mb-6 leading-relaxed" data-el="Το έργο φιλοδοξεί να δημιουργήσει το μεγαλύτερο πλωτό κέντρο υδάτινων σπορ και ψυχαγωγίας στον κόσμο, βασισμένο στο πρωτοποριακό μοντέλο <strong>'+ POOL'</strong> της Νέας Υόρκης." data-en="The project aims to create the world's largest floating water sports and leisure center, inspired by New York's pioneering <strong>'+ POOL'</strong> model.">
                         Το έργο φιλοδοξεί να δημιουργήσει το μεγαλύτερο πλωτό κέντρο υδάτινων σπορ και ψυχαγωγίας στον κόσμο, βασισμένο στο πρωτοποριακό μοντέλο <strong>"+ POOL"</strong> της Νέας Υόρκης.
                     </p>
-                    <p class="text-gray-300 mb-6 leading-relaxed">
+                    <p class="text-sky-100/85 mb-6 leading-relaxed" data-el="Σε μια στρατηγική θαλάσσια ζώνη 12.268,14 τ.μ. με μέτωπο 446,27 μέτρων, το έργο έρχεται να καλύψει το τεράστιο κενό σύγχρονων κολυμβητικών υποδομών στην Αττική." data-en="Across a strategic 12,268.14 sq.m. marine zone with a 446.27m waterfront, the project bridges the major gap in modern swimming infrastructure in Attica.">
                         Σε μια στρατηγική θαλάσσια ζώνη 12.268,14 τ.μ. με μέτωπο 446,27 μέτρων, το έργο έρχεται να καλύψει το τεράστιο κενό σύγχρονων κολυμβητικών υποδομών στην Αττική.
                     </p>
-                    <div class="border-l-2 border-neon pl-4 py-1 my-6 italic text-gray-400">
+                    <div class="border-l-2 border-neon pl-4 py-1 my-6 italic text-sky-200/75" data-el="'Η Αθήνα, μια πόλη με τεράστια ακτογραμμή, στερείται σύγχρονων και προσβάσιμων κολυμβητικών εγκαταστάσεων.'" data-en="'Athens, a city with a vast coastline, lacks modern and accessible urban swimming facilities.'">
                         "Η Αθήνα, μια πόλη με τεράστια ακτογραμμή, στερείται σύγχρονων και προσβάσιμων κολυμβητικών εγκαταστάσεων."
                     </div>
                 </div>
                 
                 <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="card-blur p-8 rounded-lg">
-                        <h3 class="font-heading text-lg font-bold text-white mb-3">Γιατί Τώρα;</h3>
-                        <p class="text-sm text-gray-400 leading-relaxed">
+                    <div class="card-blur p-8 rounded-xl transition-all duration-300">
+                        <h3 class="font-heading text-lg font-bold text-white mb-3" data-el="Γιατί Τώρα;" data-en="Why Now?">Γιατί Τώρα;</h3>
+                        <p class="text-sm text-sky-100/75 leading-relaxed" data-el="Τα μεγάλα κολυμβητήρια (ΟΑΚΑ, Παπαστράτειο, Ιλίσιο) αντιμετωπίζουν διαχρονικά προβλήματα στατικότητας, στεγανότητας και παλαιότητας, διαταράσσοντας την προετοιμασία των αθλητών." data-en="Major swimming centers (OAKA, Papastrateio, Ilisio) face chronic structural, waterproofing, and aging issues, disrupting athletes' training.">
                             Τα μεγάλα κολυμβητήρια (ΟΑΚΑ, Παπαστράτειο, Ιλίσιο) αντιμετωπίζουν διαχρονικά προβλήματα στατικότητας, στεγανότητας και παλαιότητας, διαταράσσοντας την προετοιμασία των αθλητών.
                         </p>
                     </div>
-                    <div class="card-blur p-8 rounded-lg">
-                        <h3 class="font-heading text-lg font-bold text-white mb-3">Πράσινη & Γαλάζια Ανάπτυξη</h3>
-                        <p class="text-sm text-gray-400 leading-relaxed">
+                    <div class="card-blur p-8 rounded-xl transition-all duration-300">
+                        <h3 class="font-heading text-lg font-bold text-white mb-3" data-el="Πράσινη & Γαλάζια Ανάπτυξη" data-en="Green & Blue Growth">Πράσινη & Γαλάζια Ανάπτυξη</h3>
+                        <p class="text-sm text-sky-100/75 leading-relaxed" data-el="Ένας πλωτός υδάτινος παράδεισος που θα χρησιμοποιεί επαναστατικό σύστημα φιλτραρίσματος, καθαρίζοντας το θαλασσινό νερό χωρίς χημικά." data-en="A floating aquatic oasis utilizing a revolutionary filtration system that purifies seawater naturally without harsh chemicals.">
                             Ένας πλωτός υδάτινος παράδεισος που θα χρησιμοποιεί επαναστατικό σύστημα φιλτραρίσματος, καθαρίζοντας το θαλασσινό νερό χωρίς χημικά.
                         </p>
                     </div>
-                    <div class="card-blur p-8 rounded-lg">
-                        <h3 class="font-heading text-lg font-bold text-white mb-3">Κοινωνικό & Αθλητικό Κέντρο</h3>
-                        <p class="text-sm text-gray-400 leading-relaxed">
+                    <div class="card-blur p-8 rounded-xl transition-all duration-300">
+                        <h3 class="font-heading text-lg font-bold text-white mb-3" data-el="Κοινωνικό & Αθλητικό Κέντρο" data-en="Social & Sports Hub">Κοινωνικό & Αθλητικό Κέντρο</h3>
+                        <p class="text-sm text-sky-100/75 leading-relaxed" data-el="Ικανό να φιλοξενήσει διεθνείς αθλητικές διοργανώσεις, πολιτιστικές εκδηλώσεις, και να λειτουργήσει ως κέντρο εκπαίδευσης για την τοπική κοινωνία." data-en="Capable of hosting international sporting events, cultural gatherings, and serving as an educational hub for the local community.">
                             Ικανό να φιλοξενήσει διεθνείς αθλητικές διοργανώσεις, πολιτιστικές εκδηλώσεις, και να λειτουργήσει ως κέντρο εκπαίδευσης για την τοπική κοινωνία.
                         </p>
                     </div>
-                    <div class="card-blur p-8 rounded-lg">
-                        <h3 class="font-heading text-lg font-bold text-white mb-3">Στρατηγικό Σημείο</h3>
-                        <p class="text-sm text-gray-400 leading-relaxed">
+                    <div class="card-blur p-8 rounded-xl transition-all duration-300">
+                        <h3 class="font-heading text-lg font-bold text-white mb-3" data-el="Στρατηγικό Σημείο" data-en="Strategic Location">Στρατηγικό Σημείο</h3>
+                        <p class="text-sm text-sky-100/75 leading-relaxed" data-el="Τοποθετείται δίπλα στο Στρατόπεδο 'Ξηρογιάννη' στον Σαρωνικό, ανάμεσα στα Ναυπηγεία Σκαραμαγκά και τα διυλιστήρια της HELLENiQ ENERGY." data-en="Located next to 'Xirogianni' Camp in the Saronic Gulf, between Skaramangas Shipyards and HELLENiQ ENERGY refineries.">
                             Τοποθετείται δίπλα στο Στρατόπεδο "Ξηρογιάννη" στον Σαρωνικό, ανάμεσα στα Ναυπηγεία Σκαραμαγκά και τα διυλιστήρια της HELLENiQ ENERGY.
                         </p>
                     </div>
@@ -160,44 +177,44 @@
     </section>
 
     <!-- Technical Development Section -->
-    <section id="technical" class="py-24 bg-ocean-950/20 border-y border-white/5 relative">
+    <section id="technical" class="py-24 bg-ocean-800/35 border-y border-cyan-400/10 relative">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-neon text-xs tracking-widest uppercase font-bold">02 // ΤΕΧΝΟΛΟΓΙΚΗ ΠΡΩΤΟΠΟΡΙΑ</span>
-                <h2 class="font-heading text-4xl font-extrabold text-white mt-2 mb-4">Στάδια Τεχνικής Ανάπτυξης</h2>
-                <p class="text-gray-400">Βασισμένο στο αποδεδειγμένο μοντέλο + POOL της Νέας Υόρκης με προσαρμογή στο ελληνικό ρυθμιστικό πλαίσιο.</p>
+                <span class="text-neon text-xs tracking-widest uppercase font-bold" data-el="02 // ΤΕΧΝΟΛΟΓΙΚΗ ΠΡΩΤΟΠΟΡΙΑ" data-en="02 // TECHNOLOGICAL INNOVATION">02 // ΤΕΧΝΟΛΟΓΙΚΗ ΠΡΩΤΟΠΟΡΙΑ</span>
+                <h2 class="font-heading text-4xl font-extrabold text-white mt-2 mb-4" data-el="Στάδια Τεχνικής Ανάπτυξης" data-en="Technical Development Phases">Στάδια Τεχνικής Ανάπτυξης</h2>
+                <p class="text-sky-100/75" data-el="Βασισμένο στο αποδεδειγμένο μοντέλο + POOL της Νέας Υόρκης με προσαρμογή στο ελληνικό ρυθμιστικό πλαίσιο." data-en="Built on New York's proven + POOL technology, adapted to the Greek maritime and environmental regulatory framework.">Βασισμένο στο αποδεδειγμένο μοντέλο + POOL της Νέας Υόρκης με προσαρμογή στο ελληνικό ρυθμιστικό πλαίσιο.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Step 1 -->
-                <div class="card-blur p-8 rounded-lg relative overflow-hidden group hover:border-neon/40 transition-all duration-300">
-                    <div class="absolute top-0 right-0 p-4 font-heading text-6xl font-bold text-white/5 group-hover:text-neon/10 transition-colors">01</div>
-                    <h3 class="font-heading text-xl font-bold text-white mb-4">Φιλτράρισμα 3 Σταδίων</h3>
-                    <ul class="space-y-3 text-sm text-gray-400">
-                        <li><strong class="text-white">Προ-φιλτράρισμα:</strong> Απομάκρυνση μεγάλων σωματιδίων μέσω αυτόματου strainer.</li>
-                        <li><strong class="text-white">Υπερδιήθηση:</strong> Μεμβράνες για απομάκρυνση βακτηρίων/ρύπων έως 2 microns.</li>
-                        <li><strong class="text-white">Απολύμανση UV:</strong> Εξουδετέρωση ιών με υπεριώδη ακτινοβολία χωρίς χημικά.</li>
+                <div class="card-blur p-8 rounded-xl relative overflow-hidden group transition-all duration-300">
+                    <div class="absolute top-0 right-0 p-4 font-heading text-6xl font-bold text-white/5 group-hover:text-neon/15 transition-colors">01</div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-4" data-el="Φιλτράρισμα 3 Σταδίων" data-en="3-Stage Filtration">Φιλτράρισμα 3 Σταδίων</h3>
+                    <ul class="space-y-3 text-sm text-sky-100/75">
+                        <li data-el="<strong class='text-white'>Προ-φιλτράρισμα:</strong> Απομάκρυνση μεγάλων σωματιδίων μέσω αυτόματου strainer." data-en="<strong class='text-white'>Pre-filtration:</strong> Removal of large particles via automatic strainers."><strong class="text-white">Προ-φιλτράρισμα:</strong> Απομάκρυνση μεγάλων σωματιδίων μέσω αυτόματου strainer.</li>
+                        <li data-el="<strong class='text-white'>Υπερδιήθηση:</strong> Μεμβράνες για απομάκρυνση βακτηρίων/ρύπων έως 2 microns." data-en="<strong class='text-white'>Ultrafiltration:</strong> Membranes removing bacteria and pollutants down to 2 microns."><strong class="text-white">Υπερδιήθηση:</strong> Μεμβράνες για απομάκρυνση βακτηρίων/ρύπων έως 2 microns.</li>
+                        <li data-el="<strong class='text-white'>Απολύμανση UV:</strong> Εξουδετέρωση ιών με υπεριώδη ακτινοβολία χωρίς χημικά." data-en="<strong class='text-white'>UV Disinfection:</strong> Chemical-free virus neutralization using ultraviolet light."><strong class="text-white">Απολύμανση UV:</strong> Εξουδετέρωση ιών με υπεριώδη ακτινοβολία χωρίς χημικά.</li>
                     </ul>
                 </div>
 
                 <!-- Step 2 -->
-                <div class="card-blur p-8 rounded-lg relative overflow-hidden group hover:border-neon/40 transition-all duration-300">
-                    <div class="absolute top-0 right-0 p-4 font-heading text-6xl font-bold text-white/5 group-hover:text-neon/10 transition-colors">02</div>
-                    <h3 class="font-heading text-xl font-bold text-white mb-4">Αδειοδοτήσεις & Εγκρίσεις</h3>
-                    <ul class="space-y-3 text-sm text-gray-400">
-                        <li><strong class="text-white">Ναυτιλιακό Πλαίσιο:</strong> Υποβολή σε Λιμενική Αρχή, ΓΕΝ & ΥΝΑΝΠ (Ν. 2971/2001).</li>
-                        <li><strong class="text-white">Περιβαλλοντικοί Όροι:</strong> Μελέτη ΜΠΕ για έκδοση ΑΕΠΟ από το Υπουργείο Περιβάλλοντος.</li>
-                        <li><strong class="text-white">Στρατηγικές Επενδύσεις:</strong> Ένταξη στον Ν. 4608/2019 για επιτάχυνση διαδικασιών.</li>
+                <div class="card-blur p-8 rounded-xl relative overflow-hidden group transition-all duration-300">
+                    <div class="absolute top-0 right-0 p-4 font-heading text-6xl font-bold text-white/5 group-hover:text-neon/15 transition-colors">02</div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-4" data-el="Αδειοδοτήσεις & Εγκρίσεις" data-en="Licensing & Approvals">Αδειοδοτήσεις & Εγκρίσεις</h3>
+                    <ul class="space-y-3 text-sm text-sky-100/75">
+                        <li data-el="<strong class='text-white'>Ναυτιλιακό Πλαίσιο:</strong> Υποβολή σε Λιμενική Αρχή, ΓΕΝ & ΥΝΑΝΠ (Ν. 2971/2001)." data-en="<strong class='text-white'>Maritime Framework:</strong> Submissions to Port Authority, Navy & Ministry of Maritime Affairs."><strong class="text-white">Ναυτιλιακό Πλαίσιο:</strong> Υποβολή σε Λιμενική Αρχή, ΓΕΝ & ΥΝΑΝΠ (Ν. 2971/2001).</li>
+                        <li data-el="<strong class='text-white'>Περιβαλλοντικοί Όροι:</strong> Μελέτη ΜΠΕ για έκδοση ΑΕΠΟ από το Υπουργείο Περιβάλλοντος." data-en="<strong class='text-white'>Environmental Terms:</strong> EIA study for approval by the Ministry of Environment."><strong class="text-white">Περιβαλλοντικοί Όροι:</strong> Μελέτη ΜΠΕ για έκδοση ΑΕΠΟ από το Υπουργείο Περιβάλλοντος.</li>
+                        <li data-el="<strong class='text-white'>Στρατηγικές Επενδύσεις:</strong> Ένταξη στον Ν. 4608/2019 για επιτάχυνση διαδικασιών." data-en="<strong class='text-white'>Strategic Investments:</strong> Fast-track licensing under Law 4608/2019."><strong class="text-white">Στρατηγικές Επενδύσεις:</strong> Ένταξη στον Ν. 4608/2019 για επιτάχυνση διαδικασιών.</li>
                     </ul>
                 </div>
 
                 <!-- Step 3 -->
-                <div class="card-blur p-8 rounded-lg relative overflow-hidden group hover:border-neon/40 transition-all duration-300">
-                    <div class="absolute top-0 right-0 p-4 font-heading text-6xl font-bold text-white/5 group-hover:text-neon/10 transition-colors">03</div>
-                    <h3 class="font-heading text-xl font-bold text-white mb-4">Κατασκευή & Λειτουργία</h3>
-                    <ul class="space-y-3 text-sm text-gray-400">
-                        <li><strong class="text-white">Πλωτή Πλατφόρμα:</strong> Μεταλλική κατασκευή & ενσωμάτωση φίλτρων.</li>
-                        <li><strong class="text-white">Τοπική Υλοποίηση:</strong> Ανάθεση στα Ναυπηγεία Σκαραμαγκά για μέγιστη αξιοποίηση εγχώριας τεχνογνωσίας.</li>
+                <div class="card-blur p-8 rounded-xl relative overflow-hidden group transition-all duration-300">
+                    <div class="absolute top-0 right-0 p-4 font-heading text-6xl font-bold text-white/5 group-hover:text-neon/15 transition-colors">03</div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-4" data-el="Κατασκευή & Λειτουργία" data-en="Construction & Operations">Κατασκευή & Λειτουργία</h3>
+                    <ul class="space-y-3 text-sm text-sky-100/75">
+                        <li data-el="<strong class='text-white'>Πλωτή Πλατφόρμα:</strong> Μεταλλική κατασκευή & ενσωμάτωση φίλτρων." data-en="<strong class='text-white'>Floating Platform:</strong> Steel marine structure & integrated filtration walls."><strong class="text-white">Πλωτή Πλατφόρμα:</strong> Μεταλλική κατασκευή & ενσωμάτωση φίλτρων.</li>
+                        <li data-el="<strong class='text-white'>Τοπική Υλοποίηση:</strong> Ανάθεση στα Ναυπηγεία Σκαραμαγκά για μέγιστη αξιοποίηση εγχώριας τεχνογνωσίας." data-en="<strong class='text-white'>Local Execution:</strong> Built at Skaramangas Shipyards leveraging domestic marine expertise."><strong class="text-white">Τοπική Υλοποίηση:</strong> Ανάθεση στα Ναυπηγεία Σκαραμαγκά για μέγιστη αξιοποίηση εγχώριας τεχνογνωσίας.</li>
                     </ul>
                 </div>
             </div>
@@ -208,53 +225,53 @@
     <section id="synergies" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-neon text-xs tracking-widest uppercase font-bold">03 // ΣΥΜΜΑΧΙΕΣ & ΣΥΝΕΡΓΕΙΕΣ</span>
-                <h2 class="font-heading text-4xl font-extrabold text-white mt-2 mb-4">Στρατηγικοί Εταίροι</h2>
-                <p class="text-gray-400">Ισχυρές συνέργειες με ηγέτες της βιομηχανίας και του αθλητισμού που εγγυώνται την επιτυχία του έργου.</p>
+                <span class="text-neon text-xs tracking-widest uppercase font-bold" data-el="03 // ΣΥΜΜΑΧΙΕΣ & ΣΥΝΕΡΓΕΙΕΣ" data-en="03 // ALLIANCES & SYNERGIES">03 // ΣΥΜΜΑΧΙΕΣ & ΣΥΝΕΡΓΕΙΕΣ</span>
+                <h2 class="font-heading text-4xl font-extrabold text-white mt-2 mb-4" data-el="Στρατηγικοί Εταίροι" data-en="Strategic Partners">Στρατηγικοί Εταίροι</h2>
+                <p class="text-sky-100/75" data-el="Ισχυρές συνέργειες με ηγέτες της βιομηχανίας και του αθλητισμού που εγγυώνται την επιτυχία του έργου." data-en="Strong synergies with industry and sports leaders ensuring the project's long-term success.">Ισχυρές συνέργειες με ηγέτες της βιομηχανίας και του αθλητισμού που εγγυώνται την επιτυχία του έργου.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Partner 1 -->
-                <div class="card-blur p-8 rounded-lg flex flex-col justify-between">
+                <div class="card-blur p-8 rounded-xl flex flex-col justify-between transition-all duration-300">
                     <div>
                         <div class="h-12 flex items-center mb-6">
-                            <span class="text-2xl font-bold font-heading text-white tracking-widest border-b-2 border-neon pb-2">ΝΑΥΠΗΓΕΙΑ ΣΚΑΡΑΜΑΓΚΑ</span>
+                            <span class="text-xl font-bold font-heading text-white tracking-widest border-b-2 border-neon pb-2" data-el="ΝΑΥΠΗΓΕΙΑ ΣΚΑΡΑΜΑΓΚΑ" data-en="SKARAMANGAS SHIPYARDS">ΝΑΥΠΗΓΕΙΑ ΣΚΑΡΑΜΑΓΚΑ</span>
                         </div>
-                        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
+                        <p class="text-sm text-sky-100/80 mb-6 leading-relaxed" data-el="Το μεγαλύτερο ναυπηγείο στην Ανατολική Μεσόγειο παρέχει τις κορυφαίες υποδομές (Graving Docks έως 500.000 DWT, Ship Lift) και μακρά τεχνογνωσία για την κατασκευή της σύνθετης πλωτής πλατφόρμας." data-en="The largest shipyard in the Eastern Mediterranean provides top-tier infrastructure (Graving Docks up to 500,000 DWT, Ship Lift) and marine engineering expertise to build the floating platform.">
                             Το μεγαλύτερο ναυπηγείο στην Ανατολική Μεσόγειο παρέχει τις κορυφαίες υποδομές (Graving Docks έως 500.000 DWT, Ship Lift) και μακρά τεχνογνωσία για την κατασκευή της σύνθετης πλωτής πλατφόρμας.
                         </p>
                     </div>
-                    <div class="pt-6 border-t border-white/5 text-xs text-neon font-semibold tracking-wider">
+                    <div class="pt-6 border-t border-cyan-400/15 text-xs text-neon font-semibold tracking-wider" data-el="Επενδυτικό πρόγραμμα εκσυγχρονισμού ύψους €100 εκατ." data-en="€100M modernization & investment program.">
                         Επενδυτικό πρόγραμμα εκσυγχρονισμού ύψους €100 εκατ.
                     </div>
                 </div>
 
                 <!-- Partner 2 -->
-                <div class="card-blur p-8 rounded-lg flex flex-col justify-between">
+                <div class="card-blur p-8 rounded-xl flex flex-col justify-between transition-all duration-300">
                     <div>
                         <div class="h-12 flex items-center mb-6">
-                            <span class="text-2xl font-bold font-heading text-white tracking-widest border-b-2 border-neon pb-2">HELLENiQ ENERGY</span>
+                            <span class="text-xl font-bold font-heading text-white tracking-widest border-b-2 border-neon pb-2">HELLENiQ ENERGY</span>
                         </div>
-                        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
+                        <p class="text-sm text-sky-100/80 mb-6 leading-relaxed" data-el="Μια πρότυπη συνέργεια βιομηχανικής συμβίωσης: Ανάκτηση και αξιοποίηση απορριπτόμενης θερμότητας (waste heat) από τα διυλιστήρια Ελευσίνας μέσω κλειστού δικτύου τηλεθέρμανσης για τον εκμηδενισμό του κόστους θέρμανσης." data-en="An exemplary industrial symbiosis: Recovering waste heat from Elefsina refineries via a closed district heating loop to eliminate pool heating costs.">
                             Μια πρότυπη συνέργεια βιομηχανικής συμβίωσης: Ανάκτηση και αξιοποίηση απορριπτόμενης θερμότητας (waste heat) από τα διυλιστήρια Ελευσίνας μέσω κλειστού δικτύου τηλεθέρμανσης για τον εκμηδενισμό του κόστους θέρμανσης.
                         </p>
                     </div>
-                    <div class="pt-6 border-t border-white/5 text-xs text-neon font-semibold tracking-wider">
+                    <div class="pt-6 border-t border-cyan-400/15 text-xs text-neon font-semibold tracking-wider" data-el="Μηδενικό κόστος θέρμανσης (OPEX) & Δραστική μείωση CO2." data-en="Zero heating OPEX & drastic CO2 reduction.">
                         Μηδενικό κόστος θέρμανσης (OPEX) & Δραστική μείωση CO2.
                     </div>
                 </div>
 
                 <!-- Partner 3 -->
-                <div class="card-blur p-8 rounded-lg flex flex-col justify-between">
+                <div class="card-blur p-8 rounded-xl flex flex-col justify-between transition-all duration-300">
                     <div>
                         <div class="h-12 flex items-center mb-6">
-                            <span class="text-2xl font-bold font-heading text-white tracking-widest border-b-2 border-neon pb-2">Κ.Ο.Ε.</span>
+                            <span class="text-xl font-bold font-heading text-white tracking-widest border-b-2 border-neon pb-2" data-el="Κ.Ο.Ε. (Κολυμβητική Ομοσπονδία)" data-en="HELLENIC SWIMMING FEDERATION">Κ.Ο.Ε.</span>
                         </div>
-                        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
+                        <p class="text-sm text-sky-100/80 mb-6 leading-relaxed" data-el="Η Κολυμβητική Ομοσπονδία Ελλάδος υποστηρίζει ενεργά τη δημιουργία ενός υπερσύγχρονου Εθνικού Προπονητικού Κέντρου, αντάξιου των παγκόσμιων επιτυχιών των Εθνικών Ομάδων Υδατοσφαίρισης." data-en="The Hellenic Swimming Federation actively supports creating a state-of-the-art National Training Center worthy of Greece's world-champion Water Polo teams.">
                             Η Κολυμβητική Ομοσπονδία Ελλάδος υποστηρίζει ενεργά τη δημιουργία ενός υπερσύγχρονου Εθνικού Προπονητικού Κέντρου, αντάξιου των παγκόσμιων επιτυχιών των Εθνικών Ομάδων Υδατοσφαίρισης.
                         </p>
                     </div>
-                    <div class="pt-6 border-t border-white/5 text-xs text-neon font-semibold tracking-wider">
+                    <div class="pt-6 border-t border-cyan-400/15 text-xs text-neon font-semibold tracking-wider" data-el="Ιδανικές συνθήκες προετοιμασίας & Διεθνή τουρνουά." data-en="Ideal training conditions & international tournaments.">
                         Ιδανικές συνθήκες προετοιμασίας & Διεθνή τουρνουά.
                     </div>
                 </div>
@@ -263,71 +280,73 @@
     </section>
 
     <!-- Investment & Revenue Model -->
-    <section id="investment" class="py-24 bg-ocean-950/20 border-y border-white/5 relative">
+    <section id="investment" class="py-24 bg-ocean-800/35 border-y border-cyan-400/10 relative">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-neon text-xs tracking-widest uppercase font-bold">04 // ΕΠΕΝΔΥΤΙΚΟ & ΧΡΗΜΑΤΟΔΟΤΙΚΟ ΣΧΕΔΙΟ</span>
-                <h2 class="font-heading text-4xl font-extrabold text-white mt-2 mb-4">Υβριδικό Μοντέλο Χρηματοδότησης</h2>
-                <p class="text-gray-400">Συνδυασμός δημόσιων και ιδιωτικών πόρων με πολλαπλές, διαφοροποιημένες ροές εσόδων.</p>
+                <span class="text-neon text-xs tracking-widest uppercase font-bold" data-el="04 // ΕΠΕΝΔΥΤΙΚΟ & ΧΡΗΜΑΤΟΔΟΤΙΚΟ ΣΧΕΔΙΟ" data-en="04 // INVESTMENT & FINANCIAL PLAN">04 // ΕΠΕΝΔΥΤΙΚΟ & ΧΡΗΜΑΤΟΔΟΤΙΚΟ ΣΧΕΔΙΟ</span>
+                <h2 class="font-heading text-4xl font-extrabold text-white mt-2 mb-4" data-el="Υβριδικό Μοντέλο Χρηματοδότησης" data-en="Hybrid Funding Model">Υβριδικό Μοντέλο Χρηματοδότησης</h2>
+                <p class="text-sky-100/75" data-el="Συνδυασμός δημόσιων και ιδιωτικών πόρων με πολλαπλές, διαφοροποιημένες ροές εσόδων." data-en="A blend of public and private capital backed by diversified, year-round revenue streams.">Συνδυασμός δημόσιων και ιδιωτικών πόρων με πολλαπλές, διαφοροποιημένες ροές εσόδων.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
                 <!-- Left: Funding Sources -->
-                <div class="card-blur p-8 rounded-lg flex flex-col justify-between">
+                <div class="card-blur p-8 rounded-xl flex flex-col justify-between transition-all duration-300">
                     <div>
                         <h3 class="font-heading text-2xl font-bold text-white mb-6 flex items-center">
-                            <span class="w-2.5 h-2.5 bg-neon rounded-full mr-3"></span> Πηγές Χρηματοδότησης
+                            <span class="w-2.5 h-2.5 bg-neon rounded-full mr-3 glow-effect"></span>
+                            <span data-el="Πηγές Χρηματοδότησης" data-en="Funding Sources">Πηγές Χρηματοδότησης</span>
                         </h3>
                         <div class="space-y-6">
                             <div>
-                                <h4 class="text-white font-bold text-base mb-1">Ταμείο Ανάκαμψης & Ανθεκτικότητας (ΤΑΑ - Ελλάδα 2.0)</h4>
-                                <p class="text-sm text-gray-400">Πλήρης ευθυγράμμιση με τους πυλώνες: Πράσινη Μετάβαση, Κοινωνική Συνοχή, και Γαλάζια Οικονομία.</p>
+                                <h4 class="text-white font-bold text-base mb-1" data-el="Ταμείο Ανάκαμψης & Ανθεκτικότητας (ΤΑΑ - Ελλάδα 2.0)" data-en="Recovery & Resilience Facility (RRF - Greece 2.0)">Ταμείο Ανάκαμψης & Ανθεκτικότητας (ΤΑΑ - Ελλάδα 2.0)</h4>
+                                <p class="text-sm text-sky-100/75" data-el="Πλήρης ευθυγράμμιση με τους πυλώνες: Πράσινη Μετάβαση, Κοινωνική Συνοχή, και Γαλάζια Οικονομία." data-en="Full alignment with EU pillars: Green Transition, Social Cohesion, and Blue Economy.">Πλήρης ευθυγράμμιση με τους πυλώνες: Πράσινη Μετάβαση, Κοινωνική Συνοχή, και Γαλάζια Οικονομία.</p>
                             </div>
                             <div>
-                                <h4 class="text-white font-bold text-base mb-1">ΕΣΠΑ 2021-2027</h4>
-                                <p class="text-sm text-gray-400">Ευκαιρίες χρηματοδότησης μέσω του Προγράμματος "Περιβάλλον και Κλιματική Αλλαγή" (ΠΕΚΑ) και του Περιφερειακού Προγράμματος "Αττική".</p>
+                                <h4 class="text-white font-bold text-base mb-1" data-el="ΕΣΠΑ 2021-2027" data-en="ESPA / EU Structural Funds 2021-2027">ΕΣΠΑ 2021-2027</h4>
+                                <p class="text-sm text-sky-100/75" data-el="Ευκαιρίες χρηματοδότησης μέσω του Προγράμματος 'Περιβάλλον και Κλιματική Αλλαγή' (ΠΕΚΑ) και του Περιφερειακού Προγράμματος 'Αττική'." data-en="Funding opportunities via the 'Environment & Climate Change' (PEKA) and 'Attica' Regional Programs.">Ευκαιρίες χρηματοδότησης μέσω του Προγράμματος "Περιβάλλον και Κλιματική Αλλαγή" (ΠΕΚΑ) και του Περιφερειακού Προγράμματος "Αττική".</p>
                             </div>
                             <div>
-                                <h4 class="text-white font-bold text-base mb-1">ΣΔΙΤ & Ιδιωτικά Κεφάλαια</h4>
-                                <p class="text-sm text-gray-400">Σύμπραξη Δημόσιου-Ιδιωτικού Τομέα & δυνατότητα προσέλκυσης επενδυτών με αξιοποίηση των δανειακών εργαλείων του ΤΑΑ.</p>
+                                <h4 class="text-white font-bold text-base mb-1" data-el="ΣΔΙΤ & Ιδιωτικά Κεφάλαια" data-en="PPP & Private Equity">ΣΔΙΤ & Ιδιωτικά Κεφάλαια</h4>
+                                <p class="text-sm text-sky-100/75" data-el="Σύμπραξη Δημόσιου-Ιδιωτικού Τομέα & δυνατότητα προσέλκυσης επενδυτών με αξιοποίηση των δανειακών εργαλείων του ΤΑΑ." data-en="Public-Private Partnership (PPP) & private investor participation leveraging RRF low-interest loan facilities.">Σύμπραξη Δημόσιου-Ιδιωτικού Τομέα & δυνατότητα προσέλκυσης επενδυτών με αξιοποίηση των δανειακών εργαλείων του ΤΑΑ.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right: Revenue Streams -->
-                <div class="card-blur p-8 rounded-lg flex flex-col justify-between">
+                <div class="card-blur p-8 rounded-xl flex flex-col justify-between transition-all duration-300">
                     <div>
                         <h3 class="font-heading text-2xl font-bold text-white mb-6 flex items-center">
-                            <span class="w-2.5 h-2.5 bg-neon rounded-full mr-3"></span> Μοντέλο Εσόδων (Allas Sea Pool Model)
+                            <span class="w-2.5 h-2.5 bg-neon rounded-full mr-3 glow-effect"></span>
+                            <span data-el="Μοντέλο Εσόδων (Allas Sea Pool Model)" data-en="Revenue Model (Allas Sea Pool)">Μοντέλο Εσόδων (Allas Sea Pool Model)</span>
                         </h3>
                         <div class="space-y-4">
                             <div class="flex items-start">
-                                <span class="bg-cyan-950 text-neon font-bold text-xs p-2 rounded mr-4">01</span>
+                                <span class="bg-cyan-900/80 text-neon font-bold text-xs p-2 rounded mr-4 border border-neon/20">01</span>
                                 <div>
-                                    <h4 class="text-white font-semibold text-sm">Εισιτήρια & Συνδρομές</h4>
-                                    <p class="text-xs text-gray-400">Πώληση εισιτηρίων στο κοινό και ευέλικτα πακέτα μηνιαίων/ετήσιων συνδρομών.</p>
+                                    <h4 class="text-white font-semibold text-sm" data-el="Εισιτήρια & Συνδρομές" data-en="Tickets & Memberships">Εισιτήρια & Συνδρομές</h4>
+                                    <p class="text-xs text-sky-100/75" data-el="Πώληση εισιτηρίων στο κοινό και ευέλικτα πακέτα μηνιαίων/ετήσιων συνδρομών." data-en="Public day passes and flexible monthly/annual membership packages.">Πώληση εισιτηρίων στο κοινό και ευέλικτα πακέτα μηνιαίων/ετήσιων συνδρομών.</p>
                                 </div>
                             </div>
                             <div class="flex items-start">
-                                <span class="bg-cyan-950 text-neon font-bold text-xs p-2 rounded mr-4">02</span>
+                                <span class="bg-cyan-900/80 text-neon font-bold text-xs p-2 rounded mr-4 border border-neon/20">02</span>
                                 <div>
-                                    <h4 class="text-white font-semibold text-sm">Εκδηλώσεις & Αθλητικός Τουρισμός</h4>
-                                    <p class="text-xs text-gray-400">Φιλοξενία διεθνών διοργανώσεων, εταιρικών εκδηλώσεων, συναυλιών και προετοιμασία αθλητικών ομάδων.</p>
+                                    <h4 class="text-white font-semibold text-sm" data-el="Εκδηλώσεις & Αθλητικός Τουρισμός" data-en="Events & Sports Tourism">Εκδηλώσεις & Αθλητικός Τουρισμός</h4>
+                                    <p class="text-xs text-sky-100/75" data-el="Φιλοξενία διεθνών διοργανώσεων, εταιρικών εκδηλώσεων, συναυλιών και προετοιμασία αθλητικών ομάδων." data-en="Hosting international competitions, corporate events, concerts, and national team training camps.">Φιλοξενία διεθνών διοργανώσεων, εταιρικών εκδηλώσεων, συναυλιών και προετοιμασία αθλητικών ομάδων.</p>
                                 </div>
                             </div>
                             <div class="flex items-start">
-                                <span class="bg-cyan-950 text-neon font-bold text-xs p-2 rounded mr-4">03</span>
+                                <span class="bg-cyan-900/80 text-neon font-bold text-xs p-2 rounded mr-4 border border-neon/20">03</span>
                                 <div>
-                                    <h4 class="text-white font-semibold text-sm">Εστίαση (F&B) & Εμπορικές Χρήσεις</h4>
-                                    <p class="text-xs text-gray-400">Ενοικίαση χώρων εστίασης (καφέ, εστιατόρια) και καταστημάτων αθλητικών ειδών.</p>
+                                    <h4 class="text-white font-semibold text-sm" data-el="Εστίαση (F&B) & Εμπορικές Χρήσεις" data-en="F&B & Retail">Εστίαση (F&B) & Εμπορικές Χρήσεις</h4>
+                                    <p class="text-xs text-sky-100/75" data-el="Ενοικίαση χώρων εστίασης (καφέ, εστιατόρια) και καταστημάτων αθλητικών ειδών." data-en="Leasing waterfront cafes, restaurants, and athletic retail spaces.">Ενοικίαση χώρων εστίασης (καφέ, εστιατόρια) και καταστημάτων αθλητικών ειδών.</p>
                                 </div>
                             </div>
                             <div class="flex items-start">
-                                <span class="bg-cyan-950 text-neon font-bold text-xs p-2 rounded mr-4">04</span>
+                                <span class="bg-cyan-900/80 text-neon font-bold text-xs p-2 rounded mr-4 border border-neon/20">04</span>
                                 <div>
-                                    <h4 class="text-white font-semibold text-sm">Wellness & Ακαδημίες</h4>
-                                    <p class="text-xs text-gray-400">Λειτουργία ακαδημιών κολύμβησης/water polo και παροχή υπηρεσιών ευεξίας (yoga, spa).</p>
+                                    <h4 class="text-white font-semibold text-sm" data-el="Wellness & Ακαδημίες" data-en="Wellness & Academies">Wellness & Ακαδημίες</h4>
+                                    <p class="text-xs text-sky-100/75" data-el="Λειτουργία ακαδημιών κολύμβησης/water polo και παροχή υπηρεσιών ευεξίας (yoga, spa)." data-en="Swimming/water polo academies and year-round wellness services (sauna, yoga, spa).">Λειτουργία ακαδημιών κολύμβησης/water polo και παροχή υπηρεσιών ευεξίας (yoga, spa).</p>
                                 </div>
                             </div>
                         </div>
@@ -341,80 +360,109 @@
     <section id="standards" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-neon text-xs tracking-widest uppercase font-bold">05 // ΔΙΕΘΝΗ ΠΡΟΤΥΠΑ</span>
-                <h2 class="font-heading text-4xl font-extrabold text-white mt-2 mb-4">Εμπνευσμένο από Επιτυχημένα Έργα</h2>
-                <p class="text-gray-400">Παγκόσμια case studies που αποδεικνύουν την οικονομική και κοινωνική βιωσιμότητα παρόμοιων αναπτύξεων.</p>
+                <span class="text-neon text-xs tracking-widest uppercase font-bold" data-el="05 // ΔΙΕΘΝΗ ΠΡΟΤΥΠΑ" data-en="05 // INTERNATIONAL BENCHMARKS">05 // ΔΙΕΘΝΗ ΠΡΟΤΥΠΑ</span>
+                <h2 class="font-heading text-4xl font-extrabold text-white mt-2 mb-4" data-el="Εμπνευσμένο από Επιτυχημένα Έργα" data-en="Inspired by Proven Global Projects">Εμπνευσμένο από Επιτυχημένα Έργα</h2>
+                <p class="text-sky-100/75" data-el="Παγκόσμια case studies που αποδεικνύουν την οικονομική και κοινωνική βιωσιμότητα παρόμοιων αναπτύξεων." data-en="Global case studies demonstrating the financial and social viability of urban floating water hubs.">Παγκόσμια case studies που αποδεικνύουν την οικονομική και κοινωνική βιωσιμότητα παρόμοιων αναπτύξεων.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Standard 1 -->
-                <div class="card-blur p-6 rounded-lg flex flex-col justify-between">
+                <a href="https://www.allaspool.fi/en/" target="_blank" rel="noopener noreferrer" class="card-blur p-6 rounded-xl flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h4 class="font-heading text-lg font-bold text-white mb-2">Allas Sea Pool</h4>
-                        <span class="text-xs text-neon uppercase font-semibold tracking-wider">Ελσίνκι, Φινλανδία</span>
-                        <p class="text-xs text-gray-400 mt-4 leading-relaxed">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-heading text-lg font-bold text-white group-hover:text-neon transition-colors">Allas Sea Pool</h4>
+                            <span class="text-neon text-sm">↗</span>
+                        </div>
+                        <span class="text-xs text-neon uppercase font-semibold tracking-wider" data-el="Ελσίνκι, Φινλανδία" data-en="Helsinki, Finland">Ελσίνκι, Φινλανδία</span>
+                        <p class="text-xs text-sky-100/75 mt-4 leading-relaxed" data-el="Υβριδική χρηματοδότηση (crowdfunding, δάνεια, ίδια κεφάλαια) ύψους €12 εκατ. Προσελκύει 800.000 επισκέπτες ετησίως και αναζωογόνησε πλήρως το παραλιακό μέτωπο." data-en="€12M hybrid funding (crowdfunding, loans, equity). Attracts 800,000+ visitors annually and revitalized Helsinki's waterfront.">
                             Υβριδική χρηματοδότηση (crowdfunding, δάνεια, ίδια κεφάλαια) ύψους €12 εκατ. Προσελκύει 800.000 επισκέπτες ετησίως και αναζωογόνησε πλήρως το παραλιακό μέτωπο.
                         </p>
                     </div>
-                </div>
+                    <span class="mt-4 text-[11px] text-cyan-300 font-semibold uppercase tracking-wider group-hover:underline" data-el="Επίσκεψη ιστοσελίδας →" data-en="Visit Website →">Επίσκεψη ιστοσελίδας →</span>
+                </a>
 
                 <!-- Standard 2 -->
-                <div class="card-blur p-6 rounded-lg flex flex-col justify-between">
+                <a href="https://pluspool.com/" target="_blank" rel="noopener noreferrer" class="card-blur p-6 rounded-xl flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h4 class="font-heading text-lg font-bold text-white mb-2">+ POOL</h4>
-                        <span class="text-xs text-neon uppercase font-semibold tracking-wider">Νέα Υόρκη, ΗΠΑ</span>
-                        <p class="text-xs text-gray-400 mt-4 leading-relaxed">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-heading text-lg font-bold text-white group-hover:text-neon transition-colors">+ POOL</h4>
+                            <span class="text-neon text-sm">↗</span>
+                        </div>
+                        <span class="text-xs text-neon uppercase font-semibold tracking-wider" data-el="Νέα Υόρκη, ΗΠΑ" data-en="New York, USA">Νέα Υόρκη, ΗΠΑ</span>
+                        <p class="text-xs text-sky-100/75 mt-4 leading-relaxed" data-el="Η πρωτοποριακή ιδέα της πλωτής, αυτο-φιλτραινόμενης πισίνας σε ποτάμι. Λειτουργεί ως μη κερδοσκοπικός οργανισμός με ισχυρή υποστήριξη από την πόλη της Νέας Υόρκης." data-en="The pioneering water-filtering floating river pool. Backed by New York City and State with an active pilot filtration system.">
                             Η πρωτοποριακή ιδέα της πλωτής, αυτο-φιλτραινόμενης πισίνας σε ποτάμι. Λειτουργεί ως μη κερδοσκοπικός οργανισμός με ισχυρή υποστήριξη από την πόλη της Νέας Υόρκης.
                         </p>
                     </div>
-                </div>
+                    <span class="mt-4 text-[11px] text-cyan-300 font-semibold uppercase tracking-wider group-hover:underline" data-el="Επίσκεψη ιστοσελίδας →" data-en="Visit Website →">Επίσκεψη ιστοσελίδας →</span>
+                </a>
 
                 <!-- Standard 3 -->
-                <div class="card-blur p-6 rounded-lg flex flex-col justify-between">
+                <a href="https://www.visitcopenhagen.com/copenhagen/things-to-do/outdoor/baths-and-beaches" target="_blank" rel="noopener noreferrer" class="card-blur p-6 rounded-xl flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h4 class="font-heading text-lg font-bold text-white mb-2">Harbour Baths</h4>
-                        <span class="text-xs text-neon uppercase font-semibold tracking-wider">Κοπεγχάγη, Δανία</span>
-                        <p class="text-xs text-gray-400 mt-4 leading-relaxed">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-heading text-lg font-bold text-white group-hover:text-neon transition-colors">Harbour Baths</h4>
+                            <span class="text-neon text-sm">↗</span>
+                        </div>
+                        <span class="text-xs text-neon uppercase font-semibold tracking-wider" data-el="Κοπεγχάγη, Δανία" data-en="Copenhagen, Denmark">Κοπεγχάγη, Δανία</span>
+                        <p class="text-xs text-sky-100/75 mt-4 leading-relaxed" data-el="Ένα δίκτυο από δωρεάν, πλωτές δημόσιες πισίνες που μετέτρεψαν το άλλοτε βιομηχανικό λιμάνι σε έναν ζωντανό χώρο αναψυχής." data-en="A network of floating public harbour pools that transformed an industrial port into Copenhagen's vibrant social hub.">
                             Ένα δίκτυο από δωρεάν, πλωτές δημόσιες πισίνες που μετέτρεψαν το άλλοτε βιομηχανικό λιμάνι σε έναν ζωντανό χώρο αναψυχής.
                         </p>
                     </div>
-                </div>
+                    <span class="mt-4 text-[11px] text-cyan-300 font-semibold uppercase tracking-wider group-hover:underline" data-el="Επίσκεψη ιστοσελίδας →" data-en="Visit Website →">Επίσκεψη ιστοσελίδας →</span>
+                </a>
 
                 <!-- Standard 4 -->
-                <div class="card-blur p-6 rounded-lg flex flex-col justify-between">
+                <a href="https://www.flussbad-berlin.de/en/verein/aktuelles" target="_blank" rel="noopener noreferrer" class="card-blur p-6 rounded-xl flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1">
                     <div>
-                        <h4 class="font-heading text-lg font-bold text-white mb-2">Flussbad</h4>
-                        <span class="text-xs text-neon uppercase font-semibold tracking-wider">Βερολίνο, Γερμανία</span>
-                        <p class="text-xs text-gray-400 mt-4 leading-relaxed">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-heading text-lg font-bold text-white group-hover:text-neon transition-colors">Flussbad</h4>
+                            <span class="text-neon text-sm">↗</span>
+                        </div>
+                        <span class="text-xs text-neon uppercase font-semibold tracking-wider" data-el="Βερολίνο, Γερμανία" data-en="Berlin, Germany">Βερολίνο, Γερμανία</span>
+                        <p class="text-xs text-sky-100/75 mt-4 leading-relaxed" data-el="Φιλόδοξο έργο μετατροπής ενός καναλιού του ποταμού Spree σε φυσική κολυμβητική περιοχή, με έμφαση στη συμμετοχή της κοινότητας." data-en="Ambitious urban project converting a Spree river canal into a natural, community-driven swimming zone in central Berlin.">
                             Φιλόδοξο έργο μετατροπής ενός καναλιού του ποταμού Spree σε φυσική κολυμβητική περιοχή, με έμφαση στη συμμετοχή της κοινότητας.
                         </p>
                     </div>
-                </div>
+                    <span class="mt-4 text-[11px] text-cyan-300 font-semibold uppercase tracking-wider group-hover:underline" data-el="Επίσκεψη ιστοσελίδας →" data-en="Visit Website →">Επίσκεψη ιστοσελίδας →</span>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Footer / Investor CTA -->
-    <footer class="bg-black py-16 border-t border-white/5 relative">
+    <footer class="bg-[#051324] py-16 border-t border-cyan-400/15 relative">
         <div class="max-w-5xl mx-auto px-6 text-center">
             <h2 class="font-heading text-3xl md:text-5xl font-extrabold text-white mb-6">
-                Γίνετε Συνέταιρος στο <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-neon">Μέλλον της Αστικής Αναζωογόνησης</span>
+                <span data-el="Γίνετε Συνέταιρος στο" data-en="Partner in the">Γίνετε Συνέταιρος στο</span> <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-neon" data-el="Μέλλον της Αστικής Αναζωογόνησης" data-en="Future of Urban Regeneration">Μέλλον της Αστικής Αναζωογόνησης</span>
             </h2>
-            <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-sm">
+            <p class="text-sky-100/75 max-w-2xl mx-auto mb-10 text-sm" data-el="Το 'Skaramangas + POOL' συνδυάζει την περιβαλλοντική καινοτομία, την κοινωνική προσφορά και την υψηλή οικονομική απόδοση. Επικοινωνήστε μαζί μας για να λάβετε το αναλυτικό investor deck." data-en="'Skaramangas + POOL' combines environmental innovation, social impact, and strong financial returns. Contact us to receive the full investor deck.">
                 Το "Skaramangas + POOL" συνδυάζει την περιβαλλοντική καινοτομία, την κοινωνική προσφορά και την υψηλή οικονομική απόδοση. Επικοινωνήστε μαζί μας για να λάβετε το αναλυτικό investor deck.
             </p>
             <div class="inline-flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <a href="mailto:p.stamoulis@ppcgroup.com" class="px-8 py-4 bg-gradient-to-r from-ocean-600 to-neon hover:from-ocean-400 hover:to-white text-black font-bold text-sm tracking-widest uppercase rounded transition-all duration-300 shadow-lg glow-effect">
+                <a href="mailto:p.stamoulis@ppcgroup.com" class="px-8 py-4 bg-gradient-to-r from-cyan-400 to-neon hover:from-white hover:to-cyan-200 text-slate-950 font-bold text-sm tracking-widest uppercase rounded transition-all duration-300 shadow-lg glow-effect" data-el="ΕΠΙΚΟΙΝΩΝΙΑ ΕΠΕΝΔΥΤΩΝ" data-en="INVESTOR RELATIONS">
                     ΕΠΙΚΟΙΝΩΝΙΑ ΕΠΕΝΔΥΤΩΝ
                 </a>
             </div>
-            <p class="text-xs text-gray-600 mt-12">
-                &copy; 2024 Skaramangas + POOL Project. Όλα τα δικαιώματα διατηρούνται. <br>
-                Ημερομηνία Πρότασης: 26 Οκτωβρίου 2024
+            <p class="text-xs text-sky-200/40 mt-12">
+                &copy; 2026 Skaramangas + POOL Project.
             </p>
         </div>
     </footer>
+
+    <!-- Language Switcher Script -->
+    <script>
+        let currentLang = 'el';
+        function toggleLanguage() {
+            currentLang = currentLang === 'el' ? 'en' : 'el';
+            document.documentElement.lang = currentLang;
+            document.getElementById('lang-toggle').textContent = currentLang === 'el' ? 'EN' : 'EL';
+
+            document.querySelectorAll('[data-el][data-en]').forEach(el => {
+                el.innerHTML = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+    </script>
 
 </body>
 </html>
